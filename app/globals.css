@@ -1,0 +1,152 @@
+/* app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-serif: 'DM Serif Display', Georgia, serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-gray-800 antialiased;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-sage-200 rounded-full;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/50 rounded-2xl shadow-glass;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .glass:hover {
+    @apply shadow-glass-lg;
+  }
+
+  /* App background */
+  .app-bg {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(184,169,212,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 80%, rgba(154,184,216,0.2) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 50% 40%, rgba(168,197,172,0.15) 0%, transparent 60%),
+      #fdf6ec;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full
+           bg-gradient-to-br from-sage-400 to-sage-600 text-white font-medium
+           shadow-lg shadow-sage-400/30 hover:shadow-sage-400/50
+           hover:-translate-y-0.5 active:translate-y-0
+           transition-all duration-200 cursor-pointer border-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full
+           bg-white/60 text-gray-800 font-medium border border-sage-200/50
+           hover:bg-white/90 hover:-translate-y-0.5 active:translate-y-0
+           transition-all duration-200 cursor-pointer;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply rounded-lg;
+    background: linear-gradient(90deg, rgba(122,158,126,0.08) 25%, rgba(122,158,126,0.14) 50%, rgba(122,158,126,0.08) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Form inputs */
+  .input {
+    @apply w-full px-4 py-3 rounded-xl border border-sage-200/50
+           bg-white/60 text-gray-800 placeholder-gray-400
+           focus:outline-none focus:border-sage-400 focus:bg-white/90
+           focus:ring-4 focus:ring-sage-400/10
+           transition-all duration-200 font-sans;
+  }
+}
+
+/* Focus session overlay */
+.session-bg {
+  background: linear-gradient(135deg, #1a2f1e 0%, #2d1f4a 50%, #1a2940 100%);
+}
+
+/* Breathing ring animation */
+.breath-ring {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* ── Dark Mode ─────────────────────────────────────── */
+.dark body {
+  background-color: #0f1a10;
+  color: #e8f0e8;
+}
+
+.dark .app-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(122,158,126,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 80%, rgba(90,110,140,0.15) 0%, transparent 60%),
+    #0f1a10;
+}
+
+.dark .glass {
+  background: rgba(20, 35, 22, 0.75);
+  border-color: rgba(122,158,126,0.15);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.dark .glass:hover {
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.dark aside {
+  background: rgba(15, 26, 16, 0.9) !important;
+  border-color: rgba(122,158,126,0.12) !important;
+}
+
+.dark .btn-secondary {
+  background: rgba(255,255,255,0.06);
+  color: #e8f0e8;
+  border-color: rgba(122,158,126,0.2);
+}
+
+.dark .btn-secondary:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.dark .input {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(122,158,126,0.2);
+  color: #e8f0e8;
+}
+
+.dark .input:focus {
+  background: rgba(255,255,255,0.08);
+}
+
+.dark .input::placeholder {
+  color: rgba(255,255,255,0.25);
+}
